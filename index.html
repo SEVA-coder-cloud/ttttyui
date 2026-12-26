@@ -1,0 +1,11 @@
+// Abstract force model: no real-world tactics or weapon specifications.
+export function combatPower({commander=1,force=1,armament=1,logistics=1,modifier=1}){
+ return Math.max(0,commander)*Math.sqrt(Math.max(0,force))*Math.max(0,armament)*logistics*modifier;
+}
+export function resolveCombat(attack,defence){
+ const a=combatPower(attack),d=combatPower(defence);
+ const ratio=a/Math.max(1,d);
+ const chance=Math.max(.05,Math.min(.95,ratio/(1+ratio)));
+ const roll=Math.random();
+ return {winner:roll<chance?"attacker":"defender",chance,attackPower:a,defencePower:d,roll};
+}
